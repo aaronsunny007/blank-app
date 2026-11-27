@@ -33,6 +33,8 @@ def panda_svg(
     mood: str = "happy",
     blush: bool = True,
     bamboo: bool = True,
+    hat: bool = False,
+    bow: bool = False,
     bg: str = "#e8f5e9",
     size: int = 320,
 ) -> str:
@@ -56,6 +58,30 @@ def panda_svg(
         </g>
         """
         if bamboo
+        else ""
+    )
+
+    hat_svg = (
+        """
+        <g>
+          <ellipse cx="120" cy="46" rx="40" ry="9" fill="#c62f3f"/>
+          <rect x="94" y="8" width="52" height="38" rx="6" fill="#e5484d"/>
+          <rect x="94" y="30" width="52" height="9" fill="#ffd166"/>
+          <ellipse cx="120" cy="8" rx="26" ry="5" fill="#c62f3f"/>
+        </g>
+        """
+        if hat
+        else ""
+    )
+    bow_svg = (
+        """
+        <g transform="translate(120 172)">
+          <path d="M 0 0 L -30 -16 L -30 16 Z" fill="#ff7aa2" stroke="#d6457a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M 0 0 L 30 -16 L 30 16 Z" fill="#ff7aa2" stroke="#d6457a" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="-8" y="-9" width="16" height="18" rx="5" fill="#ff5c8f" stroke="#d6457a" stroke-width="2.5"/>
+        </g>
+        """
+        if bow
         else ""
     )
 
@@ -83,6 +109,8 @@ def panda_svg(
   <!-- nose + mouth -->
   <ellipse cx="120" cy="132" rx="9" ry="6" fill="#222"/>
   {_mouth(mood)}
+  {bow_svg}
+  {hat_svg}
   {bamboo_svg}
 </svg>
 """.strip()
